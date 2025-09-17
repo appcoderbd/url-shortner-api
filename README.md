@@ -28,10 +28,10 @@ Follow these steps to set up the project locally:
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/short-url-api.git
+git clone https://github.com/appcoderbd/url-shortner-api.git
 
 # 2. Go to the project folder
-cd short-url-api
+cd url-shortner-api
 
 # 3. Install dependencies
 composer install
@@ -69,8 +69,7 @@ You must register/login first and then use the token to access protected routes.
 {
   "name": "Nazim Uddin",
   "email": "nazim@example.com",
-  "password": "password",
-  "password_confirmation": "password"
+  "password": "password"
 }
 ```
 
@@ -118,7 +117,7 @@ Response:
 ```json
 {
   "message": "Short URL created successfully",
-  "short_url": "http://127.0.0.1:8000/s/abc123",
+  "short_url": "http://127.0.0.1:8000/api/s/abc123",
   "data": {
     "id": 1,
     "original_url": "https://www.google.com",
@@ -165,10 +164,7 @@ Response:
 
 ## 👨‍💻 Author
 
-**Nazim Uddin (Moni)**
+**Nazim Uddin**
 📌 Laravel & Android Developer
 
-```
-
----
 
