@@ -1,61 +1,174 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+````markdown
+# Laravel Short URL API
 
-## About Laravel
+This project is a **Short URL Generator API** built with Laravel.  
+It includes **user authentication** (register & login) and **short URL management** where each user can create and manage their own short URLs.  
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📌 Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **User Authentication**
+  - User Registration
+  - User Login
+  - Token-based API authentication with Laravel Sanctum
 
-## Learning Laravel
+- **Short URL Management**
+  - Generate short URLs from original URLs
+  - Each short URL belongs to a specific user
+  - Redirect to the original URL using the short link
+  - Track click counts for each short URL
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+## ⚙️ Installation
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Follow these steps to set up the project locally:
 
-## Laravel Sponsors
+```bash
+# 1. Clone the repository
+git clone https://github.com/your-username/short-url-api.git
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+# 2. Go to the project folder
+cd short-url-api
 
-### Premium Partners
+# 3. Install dependencies
+composer install
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# 4. Copy .env file
+cp .env.example .env
 
-## Contributing
+# 5. Generate app key
+php artisan key:generate
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# 6. Configure database in .env
+DB_DATABASE=your_db_name
+DB_USERNAME=your_db_user
+DB_PASSWORD=your_db_password
 
-## Code of Conduct
+# 7. Run migrations
+php artisan migrate
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# 8. Start the server
+php artisan serve
+````
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🔐 Authentication
 
-## License
+This API uses **Laravel Sanctum** for authentication.
+You must register/login first and then use the token to access protected routes.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Register
+
+`POST /api/register`
+
+```json
+{
+  "name": "Nazim Uddin",
+  "email": "nazim@example.com",
+  "password": "password",
+  "password_confirmation": "password"
+}
+```
+
+### Login
+
+`POST /api/login`
+
+```json
+{
+  "email": "nazim@example.com",
+  "password": "password"
+}
+```
+
+Response:
+
+```json
+{
+  "token": "your_api_token_here"
+}
+```
+
+👉 Use this token in your request header:
+
+```
+Authorization: Bearer your_api_token_here
+```
+
+---
+
+## 🔗 Short URL Endpoints
+
+### Create Short URL
+
+`POST /api/short-urls`
+
+```json
+{
+  "original_url": "https://www.google.com"
+}
+```
+
+Response:
+
+```json
+{
+  "message": "Short URL created successfully",
+  "short_url": "http://127.0.0.1:8000/s/abc123",
+  "data": {
+    "id": 1,
+    "original_url": "https://www.google.com",
+    "short_code": "abc123",
+    "click_count": 0,
+    "user_id": 1
+  }
+}
+```
+
+### Redirect Short URL
+
+`GET /s/{short_code}`
+👉 Example: Visiting `/s/abc123` will redirect to the original URL.
+
+---
+
+## 🗂️ Database Structure
+
+### `users` table
+
+* id
+* name
+* email
+* password
+
+### `short_urls` table
+
+* id
+* user\_id
+* original\_url
+* short\_code
+* click\_count
+
+---
+
+## 🚀 Future Improvements
+
+* URL expiration feature
+* Custom short codes
+* Analytics dashboard for tracking clicks
+
+---
+
+## 👨‍💻 Author
+
+**Nazim Uddin (Moni)**
+📌 Laravel & Android Developer
+
+```
+
+---
+
